@@ -5,6 +5,8 @@ import { createNativeStackNavigator } from '@react-navigation/native-stack';
 import { Ionicons } from '@expo/vector-icons';
 
 import HomeScreen from '../screens/HomeScreen';
+import HealthScreen from '../screens/HealthScreen';
+import LabResultsScreen from '../screens/LabResultsScreen';
 import { colors } from '../theme/theme';
 
 const Tab = createBottomTabNavigator();
@@ -12,6 +14,8 @@ const HomeStack = createNativeStackNavigator();
 
 const ICONS = {
   AnaSayfa: { active: 'home', inactive: 'home-outline' },
+  Saglik: { active: 'medkit', inactive: 'medkit-outline' },
+  Tahliller: { active: 'flask', inactive: 'flask-outline' },
 };
 
 function HomeStackNavigator() {
@@ -45,6 +49,8 @@ export default function AppNavigator() {
         })}
       >
         <Tab.Screen name="AnaSayfa" component={HomeStackNavigator} options={{ title: 'Ana Sayfa' }} />
+        <Tab.Screen name="Saglik" component={HealthScreen} options={{ title: 'AÇT & Bakım' }} />
+        <Tab.Screen name="Tahliller" component={LabResultsScreen} options={{ title: 'Tahliller' }} />
       </Tab.Navigator>
     </NavigationContainer>
   );
